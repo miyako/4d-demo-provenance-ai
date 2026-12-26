@@ -73,3 +73,20 @@ Earlier OpenRouter use (not recorded in this session's log): `site/public/images
 - Tokens: the harness counter read about 14,596,400 during this pass and about 14,578,500 at the end, a delta of about 17,900. Readings are approximate; the counter is not split by input, output or model.
 - Active work time: about 5 minutes of tool activity; the rest was waiting for the app to launch.
 
+## Scripted GUI pass (started 2026-12-26 12:23:57 UTC, ended 12:43 UTC)
+
+| Time (UTC) | Event |
+|---|---|
+| 12:24–12:29 | Accessibility is not granted (`System Events` UI elements disabled). Earlier landing-page attempt abandoned. |
+| 12:30–12:36 | Added a test mode to the Shell: it runs only when `Evidence/gui/script.json` exists. Commands call the same handlers the buttons and page clicks use. Driver: `Scripts/gui_run.sh`, script generator: `Scripts/gui_script.py`. |
+| 12:36–12:39 | First run: 28 screenshots written, then stopped at the Exchange search with a runtime error in `Shell.reloadProducts` (integer + text). |
+| 12:40 | Fixed the concatenation. Second run finished all 89 commands and 28 captures. |
+| 12:42 | Checked the GUI-exported PDFs with `pdftotext`. Reran the headless acceptance suite: 51/51 passed; reopen 5/5 passed. |
+
+- Captures: all seven pages, each in light and dark (`Evidence/gui/p*-light.png`, `p*-dark.png`); six action states; eight walkthrough steps (`walk0`–`walk7`).
+- Open discrepancy: the Orders action message reads "Select an order first." after the allocation click, while the plan panel shows the shortfall. Not resolved; the headless test for that step does get the refusal message.
+- Not verified: real mouse and keyboard input, hit-testing, focus.
+- OpenRouter: no calls in this pass, $0.
+- Tokens: the harness counter read about 14,562,000 at the start of this pass and about 14,551,000 near the end, a delta of roughly 11,000. Approximate; the counter is not split by input, output or model.
+- Active time: about 35 minutes of tool activity inside a 19-minute-plus wall-clock span; the driver runs took several minutes each. Wall-clock from 12:23:57 to 12:43 UTC is about 19 minutes; the active figure is an estimate.
+

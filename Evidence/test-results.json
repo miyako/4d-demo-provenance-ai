@@ -173,7 +173,7 @@
 		{
 			"name": "pdf: file is non-empty",
 			"passed": true,
-			"detail": "25120"
+			"detail": "25094"
 		},
 		{
 			"name": "pdf: order confirmation exported",

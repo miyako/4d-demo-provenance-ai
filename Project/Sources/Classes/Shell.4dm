@@ -7,7 +7,7 @@ property ddCProduct; ddBuyer; suppliers; supplier; supplierInfo; forecastText
 property calendar; calendarRow; seasonNote
 property orderInfo; planText; actionMessage
 property documents; document; docInfo; pdfMessage
-property ddTheme; ddLanding; ddCurrency; settingsMessage; aboutText; exportFolder : Variant
+property ddTheme; ddLanding; ddCurrency; settingsMessage; aboutText; exportFolder; guiScript; guiStep; guiMarker : Variant
 
 Class constructor()
 	This.page:=1
@@ -47,7 +47,7 @@ Function onFormEvent($event : Object)
 		: ($event.code=On Load)
 			This.start()
 		: ($event.code=On Timer)
-			SET TIMER(0)
+			This.guiTick()
 		: ($event.code=On Close Box)
 			CANCEL
 		: ($event.code=On Clicked)
@@ -74,6 +74,7 @@ Function start()
 	This.applyTheme()
 	This.reloadAll()
 	This.go(Num($prefs.landingPage)+1)
+	This.guiStart()
 
 // Builds a drop-down value: the list, the selected index and its value.
 Function drop($values : Collection; $current : Variant) : Object
@@ -276,7 +277,7 @@ Function _rateLine($code : Text; $r : Object) : Text
 Function reloadProducts()
 	This.products:=cs.SearchService.me.products(This.searchText; This.choice(This.ddCategory))
 	This.lots:=[]
-	This.productInfo:=This.products.length+" product(s) match. Select one to see its lots and the open-order demand."
+	This.productInfo:=String(This.products.length)+" product(s) match. Select one to see its lots and the open-order demand."
 
 Function reloadLots()
 	If (This.product=Null)
@@ -660,4 +661,67 @@ Function selectOrderNumber($orderNo : Text)
 		End if
 	End for each
 	This.reloadOrderDetail()
+
+// --------------------------------------------------------------- test mode (GUI driver)
+// Runs only when the driver has written Evidence/gui/script.json. Each command calls the same function
+// that a button or list click calls (clicked, go, tour, runTourStep). A "shot" command writes a marker and
+// waits until the driver has captured the window and removed the marker. It is not a mouse or keyboard test.
+Function guiStart()
+	If (Not(File("/PACKAGE/Evidence/gui/script.json").exists))
+		return
+	End if
+	This.guiScript:=JSON Parse(File("/PACKAGE/Evidence/gui/script.json").getText())
+	This.guiStep:=0
+	This.guiMarker:=""
+	This.exportFolder:=Folder("/PACKAGE/Evidence/gui/pdf")
+	SET TIMER(30)
+
+Function guiTick()
+	If (This.guiScript=Null)
+		SET TIMER(0)
+		return
+	End if
+	If (This.guiMarker#"") && (File(String(This.guiMarker)).exists)
+		return
+	End if
+	This.guiMarker:=""
+	If (This.guiStep>=This.guiScript.length)
+		SET TIMER(0)
+		File("/PACKAGE/Evidence/gui/script.done").setText("finished at step "+String(This.guiStep)+"\n")
+		return
+	End if
+	var $cmd : Text:=String(This.guiScript[This.guiStep])
+	This.guiStep:=This.guiStep+1
+	This.guiRun($cmd)
+
+Function guiRun($cmd : Text)
+	var $parts : Collection:=Split string($cmd; ":")
+	var $arg : Text:=(($parts.length>1) ? String($parts[1]) : "")
+	Case of
+		: ($parts[0]="page")
+			This.go(Num($arg))
+		: ($parts[0]="theme")
+			This.theme:=$arg
+			This.ddTheme:=This.drop(["light"; "dark"]; $arg)
+			This.applyTheme()
+		: ($parts[0]="click")
+			This.clicked($arg)
+		: ($parts[0]="select")
+			This.selectOrderNumber($arg)
+		: ($parts[0]="product")
+			This.searchText:=$arg
+			This.reloadProducts()
+			This.product:=(This.products.length>0) ? This.products[0] : Null
+			This.reloadLots()
+		: ($parts[0]="docfirst")
+			This.reloadDocuments()
+			This.document:=This.documents[0]
+			This.reloadDocumentDetail()
+		: ($parts[0]="tour")
+			This.tour(Num($arg))
+		: ($parts[0]="shot")
+			Folder("/PACKAGE/Evidence/gui/markers").create()
+			This.guiMarker:="/PACKAGE/Evidence/gui/markers/"+$arg+".ready"
+			File(String(This.guiMarker)).setText($arg+"\n")
+	End case
 
