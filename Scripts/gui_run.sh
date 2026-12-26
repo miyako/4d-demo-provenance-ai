@@ -17,10 +17,16 @@ while [ $i -lt 600 ]; do
   for m in "$G"/markers/*.ready; do
     [ -e "$m" ] || continue
     name=$(basename "$m" .ready)
-    W=$(python3 "$ROOT/Scripts/gui_window_ids.py" | awk '$2=="Provenance" && $3==1280 {print $1; exit}')
+    W=""
+    tries=0
+    while [ -z "$W" ] && [ $tries -lt 30 ]; do
+      W=$(python3 "$ROOT/Scripts/gui_window_ids.py" | awk '$2=="Provenance" && $3==1280 {print $1; exit}')
+      [ -n "$W" ] || sleep 1
+      tries=$((tries+1))
+    done
     sleep 1
-    [ -n "$W" ] && screencapture -x -o -l "$W" "$G/$name.png"
-    echo "captured $name window=$W"
+    if [ -n "$W" ]; then screencapture -x -o -l "$W" "$G/$name.png" 2>>"$G/capture-errors.txt"; fi
+    if [ -s "$G/$name.png" ]; then echo "captured $name window=$W bytes=$(wc -c < "$G/$name.png")"; else echo "NOT CAPTURED $name window=$W"; fi
     rm -f "$m"
   done
   [ -f "$G/script.done" ] && break

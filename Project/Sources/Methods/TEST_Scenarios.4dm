@@ -1,3 +1,4 @@
+//%attributes = {"invisible":true}
 // Acceptance scenarios on a fresh data file. Each check names the business rule it protects.
 #DECLARE($r : Object)
 

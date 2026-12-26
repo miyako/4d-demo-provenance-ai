@@ -7,7 +7,7 @@ property ddCProduct; ddBuyer; suppliers; supplier; supplierInfo; forecastText
 property calendar; calendarRow; seasonNote
 property orderInfo; planText; actionMessage
 property documents; document; docInfo; pdfMessage
-property ddTheme; ddLanding; ddCurrency; settingsMessage; aboutText; exportFolder; guiScript; guiStep; guiMarker : Variant
+property ddTheme; ddLanding; ddCurrency; settingsMessage; aboutText; exportFolder; guiScript; guiStep; guiMarker; selectedOrderID; selectedDocID : Variant
 
 Class constructor()
 	This.page:=1
@@ -195,12 +195,18 @@ Function changed($name : Text)
 Function selected($name : Text)
 	Case of
 		: ($name="lb_overview") || ($name="lb_orders_all")
+			If (This.order#Null)
+				This.selectedOrderID:=This.order.id
+			End if
 			This.reloadOrderDetail()
 		: ($name="lb_products")
 			This.reloadLots()
 		: ($name="lb_suppliers")
 			This.reloadSupplierDetail()
 		: ($name="lb_docs")
+			If (This.document#Null)
+				This.selectedDocID:=This.document.id
+			End if
 			This.reloadDocumentDetail()
 	End case
 
@@ -393,13 +399,18 @@ Function reloadOrders()
 	If (This.order=Null) && (This.orders.length>0)
 		This.order:=This.orders[0]
 	End if
+	If (This.order#Null) && (Num(This.selectedOrderID)<=0)
+		This.selectedOrderID:=This.order.id
+	End if
 	This.reloadOrderDetail()
 
+// The selection is kept as an ID, not read from the list box row: reloading a list resets its current row,
+// which would otherwise clear the selection between two clicks.
 Function selectedOrder() : 4D.Entity
-	If (This.order=Null)
+	If (Num(This.selectedOrderID)<=0)
 		return Null
 	End if
-	return ds.SalesOrder.get(This.order.id)
+	return ds.SalesOrder.get(Num(This.selectedOrderID))
 
 Function reloadOrderDetail()
 	var $o : 4D.Entity:=This.selectedOrder()
@@ -501,14 +512,17 @@ Function reloadDocuments()
 	If (This.document=Null) && ($rows.length>0)
 		This.document:=$rows[0]
 	End if
+	If (This.document#Null)
+		This.selectedDocID:=This.document.id
+	End if
 	This.reloadDocumentDetail()
 
 Function reloadDocumentDetail()
-	If (This.document=Null)
+	If (Num(This.selectedDocID)<=0)
 		This.docInfo:="No document issued yet. Issue one from an order."
 		return
 	End if
-	var $d : 4D.Entity:=ds.IssuedDocument.get(This.document.id)
+	var $d : 4D.Entity:=ds.IssuedDocument.get(Num(This.selectedDocID))
 	var $doc : Object:=JSON Parse($d.payload)
 	var $text : Text:=$doc.title+" "+$d.docNo+", version "+String($d.version)+"\r"+"Order "+$doc.orderNo+" · "+$doc.buyer+" ("+$doc.buyerLocation+")\r"+"Issued "+$d.issuedAt+"\r"+"SHA-256 "+$d.contentHash
 	var $row : Object
@@ -522,11 +536,11 @@ Function reloadDocumentDetail()
 	This.docInfo:=$text
 
 Function exportSelectedDocument()
-	If (This.document=Null)
+	If (Num(This.selectedDocID)<=0)
 		This.pdfMessage:="Select a document first."
 		return
 	End if
-	var $d : 4D.Entity:=ds.IssuedDocument.get(This.document.id)
+	var $d : 4D.Entity:=ds.IssuedDocument.get(Num(This.selectedDocID))
 	var $file : 4D.File:=This.exportFolder.file($d.docNo+".pdf")
 	var $r : Object:=cs.DocumentService.me.pdf($d; $file)
 	This.pdfMessage:=($r.success ? "PDF written to:\r"+$r.path+"\r"+String($r.pages)+" page(s)." : "PDF not written: "+String($r.message))
@@ -581,6 +595,8 @@ Function applyTheme()
 				OBJECT SET RGB COLORS(*; $n; $t.muted; "transparent")
 			: ($prefix="ac_")
 				OBJECT SET RGB COLORS(*; $n; $t.accent; "transparent")
+			: ($prefix="lb_")
+				OBJECT SET RGB COLORS(*; $n; $t.ink; $t.card)
 		End case
 	End for
 
@@ -642,6 +658,7 @@ Function runTourStep($step : Integer) : Text
 			This.selectOrderNumber("ORD-2026-0002")
 			This.issueForSelectedOrder("traceability-certificate")
 			This.document:=This.documents[0]
+			This.selectedDocID:=This.document.id
 			This.exportSelectedDocument()
 			return This.pdfMessage
 		: ($step=7)
@@ -658,6 +675,7 @@ Function selectOrderNumber($orderNo : Text)
 	For each ($row; This.orders)
 		If ($row.orderNo=$orderNo)
 			This.order:=$row
+			This.selectedOrderID:=$row.id
 		End if
 	End for each
 	This.reloadOrderDetail()
@@ -716,6 +734,7 @@ Function guiRun($cmd : Text)
 		: ($parts[0]="docfirst")
 			This.reloadDocuments()
 			This.document:=This.documents[0]
+			This.selectedDocID:=This.document.id
 			This.reloadDocumentDetail()
 		: ($parts[0]="tour")
 			This.tour(Num($arg))

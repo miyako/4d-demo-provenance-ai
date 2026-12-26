@@ -5,6 +5,7 @@ If ($name#"Provenance")
 	BRING TO FRONT($id)
 	return
 End if
+SET MENU BAR(1)
 var $result : Object:=cs.Seeder.me.run()
 If (Not($result.success))
 	ALERT("The demonstration data could not be created:\n"+$result.message)

@@ -90,3 +90,16 @@ Earlier OpenRouter use (not recorded in this session's log): `site/public/images
 - Tokens: the harness counter read about 14,562,000 at the start of this pass and about 14,551,000 near the end, a delta of roughly 11,000. Approximate; the counter is not split by input, output or model.
 - Active time: about 35 minutes of tool activity inside a 19-minute-plus wall-clock span; the driver runs took several minutes each. Wall-clock from 12:23:57 to 12:43 UTC is about 19 minutes; the active figure is an estimate.
 
+## Skill review and GUI fixes (started 2026-12-26 12:23:57 UTC, last entry 13:05 UTC)
+
+| Time (UTC) | Event |
+|---|---|
+| 12:46 | Scripted GUI run: stopped at the Exchange search by the integer+text defect (fixed earlier). |
+| 12:55–13:00 | Read the seven listed skills. Applied: invisible `#DECLARE` subroutines, menu bar (menus.json) and form association, list-box column widths, reload before save in `FoodFacts`. Recorded in `docs/SKILL_REVIEW.md`. |
+| 12:58–13:02 | Fixed Orders action messages: selection stored as IDs. The refusal message now shows on the GUI path. Fixed the dark theme for list boxes (header text still unreadable). Headless acceptance 51/51, reopen 5/5. |
+| 13:02–13:05 | Final GUI runs: the app launched but the Shell window was not captured in the last attempts. The most recent complete capture set is attempt-3. Removed the test-mode script file from the evidence folder. |
+
+- Tokens: the harness counter read about 14,462,000 near the start of this entry and about 14,430,000 at 13:04, a delta of roughly 32,000. Approximate; not split by input, output or model.
+- OpenRouter: no calls in this entry, $0.
+- Active time: about 25 minutes inside a 41-minute span (12:23:57–13:05 UTC).
+

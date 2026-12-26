@@ -45,6 +45,11 @@ class Page(dict):
         self.add(name, "dropdown", x, y, w, 24, dataSource=expr, dataSourceTypeHint="object", events=["onClick", "onDataChange"])
 
     def list(self, name, x, y, w, h, source, current, cols):
+        # Column widths must leave room for the 15px scroll bar reserve, or the list shows a permanent horizontal bar.
+        avail = w - 18
+        total = sum(width for _, _, width in cols)
+        if total > avail:
+            cols = [(key, title, int(width * avail / total)) for key, title, width in cols]
         self.add(name, "listbox", x, y, w, h, listboxType="collection", dataSource=source, currentItemSource=current,
                  selectionMode="single", resizingMode="legacy", rowHeight="24px", scrollbarHorizontal="automatic",
                  borderStyle="none", showHeaders=True, events=["onSelectionChange", "onDoubleClick", "onClick"],
@@ -58,7 +63,7 @@ def save(name, pages, width, height, **extra):
     d.mkdir(parents=True, exist_ok=True)
     form = {"$4d": {"version": "1", "kind": "form"}, "width": width, "height": height, "windowTitle": "Provenance",
             "destination": "detailScreen", "windowSizingX": "fixed", "windowSizingY": "fixed",
-            "rightMargin": 0, "bottomMargin": 0, "pages": [{"objects": {}}] + [{"objects": p} for p in pages]}
+            "rightMargin": 0, "bottomMargin": 0, "menuBar": "Menu Bar #1", "pages": [{"objects": {}}] + [{"objects": p} for p in pages]}
     form.update(extra)
     # Printed forms need explicit print markers so the print engine sizes each band to the form height.
     form.update({"markerHeader": 0, "markerBody": height, "markerBreak": height, "markerFooter": height})
@@ -235,7 +240,7 @@ d_shell = FORMS / "Shell"
 d_shell.mkdir(parents=True, exist_ok=True)
 shell_form = {"$4d": {"version": "1", "kind": "form"}, "width": 1280, "height": 800, "windowTitle": "Provenance",
               "destination": "detailScreen", "windowSizingX": "fixed", "windowSizingY": "fixed",
-              "rightMargin": 0, "bottomMargin": 0, "method": "method.4dm",
+              "rightMargin": 0, "bottomMargin": 0, "menuBar": "Menu Bar #1", "method": "method.4dm",
               "events": ["onLoad", "onUnload", "onClick", "onDoubleClick", "onSelectionChange", "onDataChange", "onCloseBox", "onTimer"],
               "pages": [{"objects": o} for o in shell_pages]}
 (d_shell / "form.4DForm").write_text(json.dumps(shell_form, indent="\t", ensure_ascii=False) + "\n")

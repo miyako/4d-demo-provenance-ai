@@ -52,6 +52,7 @@ Function enrich($product : 4D.Entity) : Object
 	return cs.Db.me.atomic(Formula(cs.FoodFacts.me._apply($product; $r)))
 
 Function _apply($product : 4D.Entity; $r : Object) : Object
+	$product.reload()
 	$product.offStatus:=(($r.status="found") ? "found: "+$r.name : "not in Open Food Facts")
 	$product.offRetrievedAt:=$r.retrievedAt
 	If ($r.status="found")

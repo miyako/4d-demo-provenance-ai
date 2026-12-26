@@ -11,6 +11,7 @@
 	"windowSizingY": "fixed",
 	"rightMargin": 0,
 	"bottomMargin": 0,
+	"menuBar": "Menu Bar #1",
 	"method": "method.4dm",
 	"events": [
 		"onLoad",
@@ -312,7 +313,7 @@
 					"left": 12,
 					"top": 452,
 					"width": 176,
-					"height": 220,
+					"height": 180,
 					"dataSource": "Form.tourText",
 					"fontSize": 12,
 					"enterable": false,
@@ -323,6 +324,17 @@
 					"scrollbarVertical": "hidden",
 					"wordwrap": "normal",
 					"multiline": "yes"
+				},
+				"btn_tourdo": {
+					"type": "button",
+					"left": 16,
+					"top": 640,
+					"width": 168,
+					"height": 28,
+					"text": "Do it for me",
+					"events": [
+						"onClick"
+					]
 				},
 				"btn_tourback": {
 					"type": "button",
@@ -613,7 +625,7 @@
 						{
 							"name": "lb_overview_c0",
 							"dataSource": "This.orderNo",
-							"width": 120,
+							"width": 116,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -626,7 +638,7 @@
 						{
 							"name": "lb_overview_c1",
 							"dataSource": "This.buyer",
-							"width": 190,
+							"width": 184,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -639,7 +651,7 @@
 						{
 							"name": "lb_overview_c2",
 							"dataSource": "This.status",
-							"width": 120,
+							"width": 116,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -652,7 +664,7 @@
 						{
 							"name": "lb_overview_c3",
 							"dataSource": "This.requestedDate",
-							"width": 110,
+							"width": 106,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -665,7 +677,7 @@
 						{
 							"name": "lb_overview_c4",
 							"dataSource": "This.kg",
-							"width": 96,
+							"width": 93,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -832,7 +844,7 @@
 						{
 							"name": "lb_products_c0",
 							"dataSource": "This.name",
-							"width": 220,
+							"width": 213,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -845,7 +857,7 @@
 						{
 							"name": "lb_products_c1",
 							"dataSource": "This.category",
-							"width": 110,
+							"width": 106,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -858,7 +870,7 @@
 						{
 							"name": "lb_products_c2",
 							"dataSource": "This.freeKg",
-							"width": 90,
+							"width": 87,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -871,7 +883,7 @@
 						{
 							"name": "lb_products_c3",
 							"dataSource": "This.bestCostEUR",
-							"width": 80,
+							"width": 77,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -884,7 +896,7 @@
 						{
 							"name": "lb_products_c4",
 							"dataSource": "This.listPriceEUR",
-							"width": 72,
+							"width": 69,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -920,7 +932,7 @@
 						{
 							"name": "lb_lots_c0",
 							"dataSource": "This.lotNo",
-							"width": 110,
+							"width": 108,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -933,7 +945,7 @@
 						{
 							"name": "lb_lots_c1",
 							"dataSource": "This.product",
-							"width": 200,
+							"width": 196,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -946,7 +958,7 @@
 						{
 							"name": "lb_lots_c2",
 							"dataSource": "This.supplier",
-							"width": 280,
+							"width": 275,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -959,7 +971,7 @@
 						{
 							"name": "lb_lots_c3",
 							"dataSource": "This.region",
-							"width": 130,
+							"width": 127,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -972,7 +984,7 @@
 						{
 							"name": "lb_lots_c4",
 							"dataSource": "This.harvestDate",
-							"width": 100,
+							"width": 98,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -985,7 +997,7 @@
 						{
 							"name": "lb_lots_c5",
 							"dataSource": "This.grade",
-							"width": 60,
+							"width": 58,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -998,7 +1010,7 @@
 						{
 							"name": "lb_lots_c6",
 							"dataSource": "This.freeKg",
-							"width": 110,
+							"width": 108,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1011,7 +1023,7 @@
 						{
 							"name": "lb_lots_c7",
 							"dataSource": "This.unitCostEUR",
-							"width": 42,
+							"width": 41,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1367,7 +1379,7 @@
 						{
 							"name": "lb_calendar_c0",
 							"dataSource": "This.name",
-							"width": 230,
+							"width": 228,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1380,7 +1392,7 @@
 						{
 							"name": "lb_calendar_c1",
 							"dataSource": "This.m1",
-							"width": 66,
+							"width": 65,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1393,7 +1405,7 @@
 						{
 							"name": "lb_calendar_c2",
 							"dataSource": "This.m2",
-							"width": 66,
+							"width": 65,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1406,7 +1418,7 @@
 						{
 							"name": "lb_calendar_c3",
 							"dataSource": "This.m3",
-							"width": 66,
+							"width": 65,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1419,7 +1431,7 @@
 						{
 							"name": "lb_calendar_c4",
 							"dataSource": "This.m4",
-							"width": 66,
+							"width": 65,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1432,7 +1444,7 @@
 						{
 							"name": "lb_calendar_c5",
 							"dataSource": "This.m5",
-							"width": 66,
+							"width": 65,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1445,7 +1457,7 @@
 						{
 							"name": "lb_calendar_c6",
 							"dataSource": "This.m6",
-							"width": 66,
+							"width": 65,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1458,7 +1470,7 @@
 						{
 							"name": "lb_calendar_c7",
 							"dataSource": "This.m7",
-							"width": 66,
+							"width": 65,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1471,7 +1483,7 @@
 						{
 							"name": "lb_calendar_c8",
 							"dataSource": "This.m8",
-							"width": 66,
+							"width": 65,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1484,7 +1496,7 @@
 						{
 							"name": "lb_calendar_c9",
 							"dataSource": "This.m9",
-							"width": 66,
+							"width": 65,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1497,7 +1509,7 @@
 						{
 							"name": "lb_calendar_c10",
 							"dataSource": "This.m10",
-							"width": 66,
+							"width": 65,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1510,7 +1522,7 @@
 						{
 							"name": "lb_calendar_c11",
 							"dataSource": "This.m11",
-							"width": 66,
+							"width": 65,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1523,7 +1535,7 @@
 						{
 							"name": "lb_calendar_c12",
 							"dataSource": "This.m12",
-							"width": 66,
+							"width": 65,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1851,7 +1863,7 @@
 						{
 							"name": "lb_docs_c0",
 							"dataSource": "This.docNo",
-							"width": 130,
+							"width": 127,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1864,7 +1876,7 @@
 						{
 							"name": "lb_docs_c1",
 							"dataSource": "This.kind",
-							"width": 230,
+							"width": 225,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1877,7 +1889,7 @@
 						{
 							"name": "lb_docs_c2",
 							"dataSource": "This.version",
-							"width": 80,
+							"width": 78,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1890,7 +1902,7 @@
 						{
 							"name": "lb_docs_c3",
 							"dataSource": "This.orderNo",
-							"width": 120,
+							"width": 117,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1903,7 +1915,7 @@
 						{
 							"name": "lb_docs_c4",
 							"dataSource": "This.issuedAt",
-							"width": 200,
+							"width": 196,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
@@ -1916,7 +1928,7 @@
 						{
 							"name": "lb_docs_c5",
 							"dataSource": "This.hash",
-							"width": 272,
+							"width": 267,
 							"minWidth": 20,
 							"truncateMode": "none",
 							"enterable": false,
