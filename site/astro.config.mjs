@@ -1,2 +1,6 @@
 import { defineConfig } from 'astro/config';
-export default defineConfig({ site: 'https://example.invalid/', output: 'static' });
+export default defineConfig({
+  site: 'https://miyako.github.io',
+  base: '/4d-demo-provenance-ai/',
+  output: 'static',
+});

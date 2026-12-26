@@ -34,7 +34,7 @@ const nav = [["/", "Overview"], ["/features", "Features"], ["/walkthrough", "Wal
 <body>
   <header>
     <strong>Provenance</strong>
-    {nav.map(([href, label]) => <a href={href}>{label}</a>)}
+    {nav.map(([href, label]) => <a href={import.meta.env.BASE_URL + href.slice(1)}>{label}</a>)}
   </header>
   <main><slot /></main>
   <footer>Synthetic demonstration data only. External figures come from Open Food Facts, Open-Meteo and Frankfurter; each shows its source and retrieval time in the desktop app. The desktop application is a native 4D project in the repository.</footer>
