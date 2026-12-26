@@ -235,7 +235,7 @@ Function reloadOverview()
 	var $quarantined : Integer:=ds.Lot.query("status = :1"; "quarantined").length
 	This.tile1:=String($openCount)
 	This.tile2:=String(Round($allocatedKg; 0); "#,##0")+" kg"
-	This.tile3:=String(Round($free; 0); "#,##0")+" kg"
+	This.tile3:=String(Round($free; 0))+" kg"
 	This.tile4:=String($infeasible+$quarantined)
 	If (This.fxText="") || (This.fxText=Null)
 		This.fxText:="Press 'Refresh external feeds' to fetch the current EUR reference rates from the Frankfurter API."

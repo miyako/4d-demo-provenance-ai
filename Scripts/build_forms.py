@@ -58,7 +58,7 @@ def save(name, pages, width, height, **extra):
     d.mkdir(parents=True, exist_ok=True)
     form = {"$4d": {"version": "1", "kind": "form"}, "width": width, "height": height, "windowTitle": "Provenance",
             "destination": "detailScreen", "windowSizingX": "fixed", "windowSizingY": "fixed",
-            "rightMargin": 0, "bottomMargin": 0, "menuBar": "Menu Bar #1", "pages": [{"objects": {}}] + [{"objects": p} for p in pages]}
+            "rightMargin": 0, "bottomMargin": 0, "pages": [{"objects": {}}] + [{"objects": p} for p in pages]}
     form.update(extra)
     # Printed forms need explicit print markers so the print engine sizes each band to the form height.
     form.update({"markerHeader": 0, "markerBody": height, "markerBreak": height, "markerFooter": height})
@@ -135,7 +135,7 @@ for i, label in enumerate(labels):
     x = 232 + i * 258
     a.rect(f"card_k{i+1}", x, 76, 248, 84)
     a.text(f"mu_k{i+1}", x + 14, 86, 220, 18, label, 12)
-    a.bound(f"tx_k{i+1}", x + 12, 108, 230, 40, f"Form.tile{i+1}", 26, True)
+    a.bound(f"tx_k{i+1}", x + 12, 108, 232, 40, f"Form.tile{i+1}", 22, True)
 a.rect("card_orders", 232, 176, 660, 586)
 a.text("tx_hord", 248, 188, 500, 20, "Sales orders — select one to work on it", 14, True)
 a.list("lb_overview", 244, 216, 636, 540, "Form.orders", "Form.order",
@@ -234,7 +234,7 @@ d_shell = FORMS / "Shell"
 d_shell.mkdir(parents=True, exist_ok=True)
 shell_form = {"$4d": {"version": "1", "kind": "form"}, "width": 1280, "height": 800, "windowTitle": "Provenance",
               "destination": "detailScreen", "windowSizingX": "fixed", "windowSizingY": "fixed",
-              "rightMargin": 0, "bottomMargin": 0, "menuBar": "Menu Bar #1", "method": "method.4dm",
+              "rightMargin": 0, "bottomMargin": 0, "method": "method.4dm",
               "events": ["onLoad", "onUnload", "onClick", "onDoubleClick", "onSelectionChange", "onDataChange", "onCloseBox", "onTimer"],
               "pages": [{"objects": o} for o in shell_pages]}
 (d_shell / "form.4DForm").write_text(json.dumps(shell_form, indent="\t", ensure_ascii=False) + "\n")
