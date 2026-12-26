@@ -10,7 +10,10 @@ rm -rf "$HOME/Library/Application Support/4D/Provenance"
 rm -rf "$ROOT/Data/gui" && mkdir -p "$ROOT/Data/gui"
 python3 "$ROOT/Scripts/gui_script.py" >/dev/null
 cp "$ROOT/Scripts/gui_script.json" "$G/script.json"
-open -n -a "$APP" --args --project "$ROOT/Project/Provenance.4DProject" --data "$ROOT/Data/gui/gui.4DD" --create-data --skip-onstartup --startup-method=APP_Start
+open -g -n -a "$APP" --args --project "$ROOT/Project/Provenance.4DProject" --data "$ROOT/Data/gui/gui.4DD" --create-data --skip-onstartup --startup-method=APP_Start
+sleep 3
+PID=$(pgrep -n -f "$ROOT/Project/Provenance.4DProject")
+echo "app pid $PID"
 i=0
 while [ $i -lt 600 ]; do
   sleep 1; i=$((i+1))
@@ -20,7 +23,7 @@ while [ $i -lt 600 ]; do
     W=""
     tries=0
     while [ -z "$W" ] && [ $tries -lt 30 ]; do
-      W=$(python3 "$ROOT/Scripts/gui_window_ids.py" | awk '$2=="Provenance" && $3==1280 {print $1; exit}')
+      W=$(python3 "$ROOT/Scripts/gui_window_ids.py" "$PID" | awk '$2=="Provenance" && $3==1280 {print $1; exit}')
       [ -n "$W" ] || sleep 1
       tries=$((tries+1))
     done
@@ -32,7 +35,7 @@ while [ $i -lt 600 ]; do
   [ -f "$G/script.done" ] && break
 done
 sleep 2
-pkill -f "Provenance.4DProject"
+kill "$PID" 2>/dev/null
 rm -f "$G/script.json" "$G"/markers/*.ready
 rm -rf "$HOME/Library/Application Support/4D/Provenance"
 cat "$G/script.done" 2>/dev/null || echo "script did not finish"

@@ -1,3 +1,30 @@
-NOT CAPTURED runtime-p1-overview-light window=
-NOT CAPTURED runtime-p1-overview-dark window=
-captured runtime-p2-exchange-light window=5986 bytes=  339238
+app pid 61814
+captured runtime-p1-overview-light window=6060 bytes=  467813
+captured runtime-p1-overview-dark window=6060 bytes=  467965
+captured runtime-p2-exchange-light window=6060 bytes=  339231
+captured runtime-p2-exchange-dark window=6060 bytes=  334108
+captured runtime-p3-suppliers-light window=6060 bytes=  337226
+captured runtime-p3-suppliers-dark window=6060 bytes=  333404
+captured runtime-p4-seasons-light window=6060 bytes=  327731
+captured runtime-p4-seasons-dark window=6060 bytes=  324330
+captured runtime-p5-orders-light window=6060 bytes=  474944
+captured runtime-p5-orders-dark window=6060 bytes=  470125
+captured runtime-p6-documents-light window=6060 bytes=  452660
+captured runtime-p6-documents-dark window=6060 bytes=  449091
+captured runtime-p7-settings-light window=6060 bytes=  267990
+captured runtime-p7-settings-dark window=6060 bytes=  267127
+captured runtime-action-exchange-search-light window=6060 bytes=  405196
+captured runtime-action-suppliers-compare-light window=6060 bytes=  361404
+captured runtime-action-seasons-light window=6060 bytes=  327731
+captured runtime-action-orders-allocate-refused-light window=6060 bytes=  516391
+captured runtime-action-documents-pdf-light window=6060 bytes=  596630
+captured runtime-action-settings-save-dark window=6060 bytes=  284910
+captured runtime-walk0 window=6060 bytes=  508210
+captured runtime-walk1 window=6060 bytes=  462865
+captured runtime-walk2 window=6060 bytes=  499444
+captured runtime-walk3 window=6060 bytes=  412545
+captured runtime-walk4 window=6060 bytes=  388695
+captured runtime-walk5 window=6060 bytes=  599226
+captured runtime-walk6 window=6060 bytes=  691728
+captured runtime-walk7 window=6060 bytes=  363504
+finished at step 89

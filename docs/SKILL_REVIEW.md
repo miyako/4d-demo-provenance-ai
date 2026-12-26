@@ -36,3 +36,22 @@ Skills read: create-new-application-from-brief, 4dform, 4dmethods, 4dstartup, 4d
 - List-box column header text is nearly invisible in dark mode. Header styling is not reachable through the object name used by `applyTheme`.
 - The GUI driver's final attempts (after the list-box fix) did not capture the Shell window: the app opened design-process windows and the 1280-wide window never appeared, so no complete run exists for the current code. The most recent complete capture set is `attempt-3-*` (before the list-box theme fix); the list-box dark fix is visible only in `attempt-4-runtime-p1-overview-dark.png`.
 - Clicks, hit-testing and keyboard focus are not verified (accessibility not granted).
+
+## Second review: polish-ui-pass, 4dcss, 4dform (layout), 4dcli (shared desktop), 4dstartup
+
+Run:
+- Shared desktop (4dcli `references/shared-desktop.md`): applied. The driver launches with `open -g`, records the PID of the instance it started, selects windows by `kCGWindowOwnerPID` (`Scripts/gui_window_ids.py <pid>`), and stops only that PID. The earlier driver selected by owner name and used `pkill -f`, which the skill forbids. Fixed.
+- Capture: 28 of 28 captures written in the latest run (`runtime-*`, all pages light and dark, actions, walkthrough steps). Byte sizes are logged per capture, and missing captures are logged as `NOT CAPTURED`.
+- Fitted list boxes (polish-ui-pass, 8; 4dform listbox): applied through the column-scaling helper; `form_audit.py` reports 0 findings.
+- Verify step 5 (interactive path per changed form): run through the test-mode handlers (`clicked`, `go`, `tour`, `runTourStep`) rather than clicks. This proves wiring of the handler, not hit-testing.
+- Verify step 1 (form layout checks): `form_audit.py` and `check_object_methods.py` pass. The capture of the Exchange page (`runtime-action-exchange-search-light.png`) shows the lists fitted with no horizontal scroll bar.
+
+Not run (with reason):
+- 4dcss `styleSheets.css` split and `prefers-color-scheme` pairs: not done. Colours are set in code (`applyTheme`), so dark mode uses code, not CSS. Moving them to CSS is a larger refactor and is not needed for the tested behaviour.
+- polish-ui-pass step 2 (localise first) and the Japanese label-fit check: not done. No localisation resources exist; English only.
+- polish-ui-pass step 2a: no fake buttons in the Shell; `fontFamily` not set on any object. Nothing to change.
+- polish-ui-pass step 4 (brand header band): not done. No band; the Shell uses a sidebar.
+- polish-ui-pass step 6 (control heights ≥27 px for Liquid Glass / Fluent UI): buttons are 28 px in the form JSON. Not verified on any form theme; Windows and Fluent UI not tested.
+- technote-localise-screenshots: not applied. It only applies to repositories that contain `technote.json`; this repository does not. Its capture approach points to 4dcli shared-desktop, which is applied above.
+- 4dstartup: the walkthrough runs by handler calls. The blocking `DIALOG` pattern is unchanged and was already compliant.
+- Visual header-text issue in dark list boxes (open, see above).
