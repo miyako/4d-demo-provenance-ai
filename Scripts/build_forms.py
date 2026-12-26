@@ -50,13 +50,19 @@ class Page(dict):
         total = sum(width for _, _, width in cols)
         if total > avail:
             cols = [(key, title, int(width * avail / total)) for key, title, width in cols]
-        self.add(name, "listbox", x, y, w, h, listboxType="collection", dataSource=source, currentItemSource=current,
+        # Column titles are drawn as text objects ("mu_" prefix, themed by applyTheme) above a list with native
+        # headers hidden: 4D's native header keeps light text on a light band in dark mode, so it cannot be themed.
+        hdr = 22
+        self.add(name, "listbox", x, y + hdr, w, h - hdr, listboxType="collection", dataSource=source, currentItemSource=current,
                  selectionMode="single", resizingMode="legacy", rowHeight="24px", scrollbarHorizontal="automatic",
-                 borderStyle="none", showHeaders=True, events=["onSelectionChange", "onDoubleClick", "onClick"],
+                 borderStyle="none", showHeaders=False, events=["onSelectionChange", "onDoubleClick", "onClick"],
                  columns=[dict(name=f"{name}_c{i}", dataSource=f"This.{key}", width=width, minWidth=20, truncateMode="none",
                                enterable=False, verticalAlign="middle", header=dict(name=f"{name}_h{i}", text=title))
                           for i, (key, title, width) in enumerate(cols)])
-
+        cx = x
+        for i, (_, title, width) in enumerate(cols):
+            self.text(f"mu_{name}_t{i}", cx + 6, y + 3, max(width - 10, 20), 16, title, 11, True)
+            cx += width
 
 def save(name, pages, width, height, **extra):
     d = FORMS / name

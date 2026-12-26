@@ -604,9 +604,9 @@
 				"lb_overview": {
 					"type": "listbox",
 					"left": 244,
-					"top": 216,
+					"top": 238,
 					"width": 636,
-					"height": 540,
+					"height": 518,
 					"listboxType": "collection",
 					"dataSource": "Form.orders",
 					"currentItemSource": "Form.order",
@@ -615,7 +615,7 @@
 					"rowHeight": "24px",
 					"scrollbarHorizontal": "automatic",
 					"borderStyle": "none",
-					"showHeaders": true,
+					"showHeaders": false,
 					"events": [
 						"onSelectionChange",
 						"onDoubleClick",
@@ -688,6 +688,56 @@
 							}
 						}
 					]
+				},
+				"mu_lb_overview_t0": {
+					"type": "text",
+					"left": 250,
+					"top": 219,
+					"width": 106,
+					"height": 16,
+					"text": "Order",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_overview_t1": {
+					"type": "text",
+					"left": 366,
+					"top": 219,
+					"width": 174,
+					"height": 16,
+					"text": "Buyer",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_overview_t2": {
+					"type": "text",
+					"left": 550,
+					"top": 219,
+					"width": 106,
+					"height": 16,
+					"text": "Status",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_overview_t3": {
+					"type": "text",
+					"left": 666,
+					"top": 219,
+					"width": 96,
+					"height": 16,
+					"text": "Requested",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_overview_t4": {
+					"type": "text",
+					"left": 772,
+					"top": 219,
+					"width": 83,
+					"height": 16,
+					"text": "Kg",
+					"fontSize": 11,
+					"fontWeight": "bold"
 				},
 				"card_side": {
 					"type": "rectangle",
@@ -823,9 +873,9 @@
 				"lb_products": {
 					"type": "listbox",
 					"left": 232,
-					"top": 132,
+					"top": 154,
 					"width": 572,
-					"height": 250,
+					"height": 228,
 					"listboxType": "collection",
 					"dataSource": "Form.products",
 					"currentItemSource": "Form.product",
@@ -834,7 +884,7 @@
 					"rowHeight": "24px",
 					"scrollbarHorizontal": "automatic",
 					"borderStyle": "none",
-					"showHeaders": true,
+					"showHeaders": false,
 					"events": [
 						"onSelectionChange",
 						"onDoubleClick",
@@ -908,12 +958,62 @@
 						}
 					]
 				},
+				"mu_lb_products_t0": {
+					"type": "text",
+					"left": 238,
+					"top": 135,
+					"width": 203,
+					"height": 16,
+					"text": "Product",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_products_t1": {
+					"type": "text",
+					"left": 451,
+					"top": 135,
+					"width": 96,
+					"height": 16,
+					"text": "Category",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_products_t2": {
+					"type": "text",
+					"left": 557,
+					"top": 135,
+					"width": 77,
+					"height": 16,
+					"text": "Free kg",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_products_t3": {
+					"type": "text",
+					"left": 644,
+					"top": 135,
+					"width": 67,
+					"height": 16,
+					"text": "Best €/kg",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_products_t4": {
+					"type": "text",
+					"left": 721,
+					"top": 135,
+					"width": 59,
+					"height": 16,
+					"text": "List €/kg",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
 				"lb_lots": {
 					"type": "listbox",
 					"left": 232,
-					"top": 400,
+					"top": 422,
 					"width": 1032,
-					"height": 296,
+					"height": 274,
 					"listboxType": "collection",
 					"dataSource": "Form.lots",
 					"currentItemSource": "Form.lot",
@@ -922,7 +1022,7 @@
 					"rowHeight": "24px",
 					"scrollbarHorizontal": "automatic",
 					"borderStyle": "none",
-					"showHeaders": true,
+					"showHeaders": false,
 					"events": [
 						"onSelectionChange",
 						"onDoubleClick",
@@ -1035,6 +1135,86 @@
 						}
 					]
 				},
+				"mu_lb_lots_t0": {
+					"type": "text",
+					"left": 238,
+					"top": 403,
+					"width": 98,
+					"height": 16,
+					"text": "Lot",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_lots_t1": {
+					"type": "text",
+					"left": 346,
+					"top": 403,
+					"width": 186,
+					"height": 16,
+					"text": "Product",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_lots_t2": {
+					"type": "text",
+					"left": 542,
+					"top": 403,
+					"width": 265,
+					"height": 16,
+					"text": "Supplier",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_lots_t3": {
+					"type": "text",
+					"left": 817,
+					"top": 403,
+					"width": 117,
+					"height": 16,
+					"text": "Region",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_lots_t4": {
+					"type": "text",
+					"left": 944,
+					"top": 403,
+					"width": 88,
+					"height": 16,
+					"text": "Harvested",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_lots_t5": {
+					"type": "text",
+					"left": 1042,
+					"top": 403,
+					"width": 48,
+					"height": 16,
+					"text": "Grade",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_lots_t6": {
+					"type": "text",
+					"left": 1100,
+					"top": 403,
+					"width": 98,
+					"height": 16,
+					"text": "Free kg",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_lots_t7": {
+					"type": "text",
+					"left": 1208,
+					"top": 403,
+					"width": 31,
+					"height": 16,
+					"text": "€/kg",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
 				"card_pinfo": {
 					"type": "rectangle",
 					"left": 820,
@@ -1144,9 +1324,9 @@
 				"lb_suppliers": {
 					"type": "listbox",
 					"left": 232,
-					"top": 132,
+					"top": 154,
 					"width": 1032,
-					"height": 290,
+					"height": 268,
 					"listboxType": "collection",
 					"dataSource": "Form.suppliers",
 					"currentItemSource": "Form.supplier",
@@ -1155,7 +1335,7 @@
 					"rowHeight": "24px",
 					"scrollbarHorizontal": "automatic",
 					"borderStyle": "none",
-					"showHeaders": true,
+					"showHeaders": false,
 					"events": [
 						"onSelectionChange",
 						"onDoubleClick",
@@ -1281,6 +1461,96 @@
 						}
 					]
 				},
+				"mu_lb_suppliers_t0": {
+					"type": "text",
+					"left": 238,
+					"top": 135,
+					"width": 240,
+					"height": 16,
+					"text": "Supplier",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_suppliers_t1": {
+					"type": "text",
+					"left": 488,
+					"top": 135,
+					"width": 120,
+					"height": 16,
+					"text": "Region",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_suppliers_t2": {
+					"type": "text",
+					"left": 618,
+					"top": 135,
+					"width": 50,
+					"height": 16,
+					"text": "Country",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_suppliers_t3": {
+					"type": "text",
+					"left": 678,
+					"top": 135,
+					"width": 90,
+					"height": 16,
+					"text": "Free kg",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_suppliers_t4": {
+					"type": "text",
+					"left": 778,
+					"top": 135,
+					"width": 100,
+					"height": 16,
+					"text": "Price",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_suppliers_t5": {
+					"type": "text",
+					"left": 888,
+					"top": 135,
+					"width": 74,
+					"height": 16,
+					"text": "On time",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_suppliers_t6": {
+					"type": "text",
+					"left": 972,
+					"top": 135,
+					"width": 74,
+					"height": 16,
+					"text": "Rejected",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_suppliers_t7": {
+					"type": "text",
+					"left": 1056,
+					"top": 135,
+					"width": 60,
+					"height": 16,
+					"text": "km",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_suppliers_t8": {
+					"type": "text",
+					"left": 1126,
+					"top": 135,
+					"width": 64,
+					"height": 16,
+					"text": "Score",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
 				"card_sdetail": {
 					"type": "rectangle",
 					"left": 232,
@@ -1358,9 +1628,9 @@
 				"lb_calendar": {
 					"type": "listbox",
 					"left": 232,
-					"top": 104,
+					"top": 126,
 					"width": 1032,
-					"height": 380,
+					"height": 358,
 					"listboxType": "collection",
 					"dataSource": "Form.calendar",
 					"currentItemSource": "Form.calendarRow",
@@ -1369,7 +1639,7 @@
 					"rowHeight": "24px",
 					"scrollbarHorizontal": "automatic",
 					"borderStyle": "none",
-					"showHeaders": true,
+					"showHeaders": false,
 					"events": [
 						"onSelectionChange",
 						"onDoubleClick",
@@ -1547,6 +1817,136 @@
 						}
 					]
 				},
+				"mu_lb_calendar_t0": {
+					"type": "text",
+					"left": 238,
+					"top": 107,
+					"width": 218,
+					"height": 16,
+					"text": "Product",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_calendar_t1": {
+					"type": "text",
+					"left": 466,
+					"top": 107,
+					"width": 55,
+					"height": 16,
+					"text": "Jan",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_calendar_t2": {
+					"type": "text",
+					"left": 531,
+					"top": 107,
+					"width": 55,
+					"height": 16,
+					"text": "Feb",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_calendar_t3": {
+					"type": "text",
+					"left": 596,
+					"top": 107,
+					"width": 55,
+					"height": 16,
+					"text": "Mar",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_calendar_t4": {
+					"type": "text",
+					"left": 661,
+					"top": 107,
+					"width": 55,
+					"height": 16,
+					"text": "Apr",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_calendar_t5": {
+					"type": "text",
+					"left": 726,
+					"top": 107,
+					"width": 55,
+					"height": 16,
+					"text": "May",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_calendar_t6": {
+					"type": "text",
+					"left": 791,
+					"top": 107,
+					"width": 55,
+					"height": 16,
+					"text": "Jun",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_calendar_t7": {
+					"type": "text",
+					"left": 856,
+					"top": 107,
+					"width": 55,
+					"height": 16,
+					"text": "Jul",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_calendar_t8": {
+					"type": "text",
+					"left": 921,
+					"top": 107,
+					"width": 55,
+					"height": 16,
+					"text": "Aug",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_calendar_t9": {
+					"type": "text",
+					"left": 986,
+					"top": 107,
+					"width": 55,
+					"height": 16,
+					"text": "Sep",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_calendar_t10": {
+					"type": "text",
+					"left": 1051,
+					"top": 107,
+					"width": 55,
+					"height": 16,
+					"text": "Oct",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_calendar_t11": {
+					"type": "text",
+					"left": 1116,
+					"top": 107,
+					"width": 55,
+					"height": 16,
+					"text": "Nov",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_calendar_t12": {
+					"type": "text",
+					"left": 1181,
+					"top": 107,
+					"width": 55,
+					"height": 16,
+					"text": "Dec",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
 				"card_season": {
 					"type": "rectangle",
 					"left": 232,
@@ -1579,9 +1979,9 @@
 				"lb_orders_all": {
 					"type": "listbox",
 					"left": 232,
-					"top": 76,
+					"top": 98,
 					"width": 1032,
-					"height": 250,
+					"height": 228,
 					"listboxType": "collection",
 					"dataSource": "Form.orders",
 					"currentItemSource": "Form.order",
@@ -1590,7 +1990,7 @@
 					"rowHeight": "24px",
 					"scrollbarHorizontal": "automatic",
 					"borderStyle": "none",
-					"showHeaders": true,
+					"showHeaders": false,
 					"events": [
 						"onSelectionChange",
 						"onDoubleClick",
@@ -1676,6 +2076,66 @@
 							}
 						}
 					]
+				},
+				"mu_lb_orders_all_t0": {
+					"type": "text",
+					"left": 238,
+					"top": 79,
+					"width": 110,
+					"height": 16,
+					"text": "Order",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_orders_all_t1": {
+					"type": "text",
+					"left": 358,
+					"top": 79,
+					"width": 220,
+					"height": 16,
+					"text": "Buyer",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_orders_all_t2": {
+					"type": "text",
+					"left": 588,
+					"top": 79,
+					"width": 120,
+					"height": 16,
+					"text": "Status",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_orders_all_t3": {
+					"type": "text",
+					"left": 718,
+					"top": 79,
+					"width": 110,
+					"height": 16,
+					"text": "Requested",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_orders_all_t4": {
+					"type": "text",
+					"left": 838,
+					"top": 79,
+					"width": 100,
+					"height": 16,
+					"text": "Kg",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_orders_all_t5": {
+					"type": "text",
+					"left": 948,
+					"top": 79,
+					"width": 120,
+					"height": 16,
+					"text": "Total €",
+					"fontSize": 11,
+					"fontWeight": "bold"
 				},
 				"card_oinfo": {
 					"type": "rectangle",
@@ -1842,9 +2302,9 @@
 				"lb_docs": {
 					"type": "listbox",
 					"left": 232,
-					"top": 76,
+					"top": 98,
 					"width": 1032,
-					"height": 300,
+					"height": 278,
 					"listboxType": "collection",
 					"dataSource": "Form.documents",
 					"currentItemSource": "Form.document",
@@ -1853,7 +2313,7 @@
 					"rowHeight": "24px",
 					"scrollbarHorizontal": "automatic",
 					"borderStyle": "none",
-					"showHeaders": true,
+					"showHeaders": false,
 					"events": [
 						"onSelectionChange",
 						"onDoubleClick",
@@ -1939,6 +2399,66 @@
 							}
 						}
 					]
+				},
+				"mu_lb_docs_t0": {
+					"type": "text",
+					"left": 238,
+					"top": 79,
+					"width": 117,
+					"height": 16,
+					"text": "Number",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_docs_t1": {
+					"type": "text",
+					"left": 365,
+					"top": 79,
+					"width": 215,
+					"height": 16,
+					"text": "Kind",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_docs_t2": {
+					"type": "text",
+					"left": 590,
+					"top": 79,
+					"width": 68,
+					"height": 16,
+					"text": "Version",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_docs_t3": {
+					"type": "text",
+					"left": 668,
+					"top": 79,
+					"width": 107,
+					"height": 16,
+					"text": "Order",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_docs_t4": {
+					"type": "text",
+					"left": 785,
+					"top": 79,
+					"width": 186,
+					"height": 16,
+					"text": "Issued",
+					"fontSize": 11,
+					"fontWeight": "bold"
+				},
+				"mu_lb_docs_t5": {
+					"type": "text",
+					"left": 981,
+					"top": 79,
+					"width": 257,
+					"height": 16,
+					"text": "SHA-256",
+					"fontSize": 11,
+					"fontWeight": "bold"
 				},
 				"card_dinfo": {
 					"type": "rectangle",
