@@ -139,7 +139,7 @@ Earlier entries mixed UTC with JST commit times and some were rounded. This time
 ## Pass: list-box scroll bars, title alignment, light-mode check (UTC)
 
 - Start: about 13:27 UTC (first command of this pass). Token counter at start: about 14,350,000 (approximate, carried from the previous entry's end reading).
-- End: about 13:45 UTC (approximate). Token counter at end: about 14,304,000 (approximate).
+- End: about 13:34 UTC (approximate; the last commit of this pass is 13:33:45 UTC). Token counter at end: about 14,304,000 (approximate).
 - Fixes: `SET APPLICATION COLOR SCHEME` set from `applyTheme` so native scroll bars follow the theme (verified: dark strip now dark on Suppliers); column-title text objects moved 2 px left to align with column edges (judged visually, not measured).
 - Viewed: all seven pages in light mode (runtime-p1..p7-light.png) and the dark pages (Exchange, Suppliers, Seasons, Orders, Documents). No breakage found in light mode.
 - Tests: headless acceptance 51/51 and reopen 5/5 after the final code change.
