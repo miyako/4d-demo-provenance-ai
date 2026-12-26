@@ -65,12 +65,12 @@ Nothing is deployed.
 Models and calls: no LLM or OpenRouter calls were made in this build.
 
 ## Work tracking
-- Full log: [docs/WORK_LOG.md](docs/WORK_LOG.md)
-- Start: 2026-12-26 10:40:09 UTC. Finalized 12:11 UTC. Scripted GUI pass and skill review 12:23:57–13:05 UTC (programmatic runs of the handlers, not clicks; see docs/WORK_LOG.md, docs/SKILL_REVIEW.md and Evidence/gui/README.md).
-- **Wall-clock time:** 1 h 31 min.
-- **Active work time:** not measured directly; estimated at 35–40 minutes of tool activity.
-- **Tokens:** harness budget counter deltas only, not split by input, output or model. First session about 318,600. Second session approximate (last reading about 14,608,800 at 11:27 UTC).
-- **OpenRouter:** brochure, 2 calls to `bytedance-seed/seedream-4.5`, $0.04 each, $0.08 total. Hero image (commit `1b4010c`), $0.04 as reported by the peer session, not verified from the commit.
+- Full log: [docs/WORK_LOG.md](docs/WORK_LOG.md), see "Final totals" at the end.
+- **Start:** 2026-12-26 10:37 UTC (coordinating session), 10:40 UTC (project session). **End:** 13:49 UTC (coordinating), 13:34 UTC (project).
+- **Wall-clock time:** 3 h 12 min over the combined span, 10:37 to 13:49 UTC.
+- **Active work time:** about 133 minutes combined (106 project session, 27 coordinating). Estimated from transcript timestamps, counting gaps up to 5 minutes as work.
+- **Tokens (from transcripts, all four types):** output 380,786; uncached input 740; cache writes 777,772; cache reads 129,912,949. Total 131,072,247. Cache reads are repeated context, so output plus cache writes is the closest measure of new work.
+- **OpenRouter:** $0.12 total. Hero image $0.04 (`bytedance-seed/seedream-4.5`, commit `1b4010c`). Brochure $0.08 (two calls at $0.04).
 
 ## Limitations
-See [docs/LIMITATIONS.md](docs/LIMITATIONS.md). Most important: the GUI was not visually verified, no screenshots exist, OpenRouter graphics were not produced, and the site is not deployed.
+See [docs/LIMITATIONS.md](docs/LIMITATIONS.md). Most important: mouse clicks, hit-testing and keyboard focus are not verified, because macOS accessibility is not granted; GUI captures drive the same handlers the buttons call. Windows and Japanese labels are untested. The Astro site is deployed to GitHub Pages.

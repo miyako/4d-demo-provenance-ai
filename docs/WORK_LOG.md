@@ -12,7 +12,7 @@
 
 ## Tokens
 
-- Harness budget counter: 15,000,000 at start; 14,681,410 at the last check, so about 318,600 tokens were consumed in this session. The counter does not split input from output or by model.
+- Harness budget counter: 15,000,000 at start; 14,681,410 at the last check. This is context-window fill, not tokens consumed, so the 318,600 figure below is superseded. See "Final totals" at the end of this file.
 - OpenRouter usage: none. The connector was not reachable (no API key), so no OpenRouter calls were made.
 
 ## Time
@@ -145,3 +145,24 @@ Earlier entries mixed UTC with JST commit times and some were rounded. This time
 - Tests: headless acceptance 51/51 and reopen 5/5 after the final code change.
 - Not verified: mouse clicks, hit-testing, keyboard focus (macOS accessibility not granted); Windows; Japanese.
 - OpenRouter: no calls in this pass, $0.
+
+## Final totals (transcript-based, 2026-12-26 UTC)
+
+Computed from the two session transcripts on disk, `~/.claude/projects/-Users-miyako-Documents-GitHub-4d-demo-provenance-ai/`. Streamed chunks were de-duplicated per message. These replace the harness-counter figures above, which measured context-window fill, not tokens used.
+
+- **Project session** (`local_aeff7c8b-…`, transcript `3b25a385-…`): 10:40 to 13:34 UTC, 174 minutes wall-clock, about 106 minutes active.
+- **Coordinating session** (transcript `da0e8e74-…`): 10:37 to 13:49 UTC, 192 minutes wall-clock, about 27 minutes active.
+- **Combined active time:** about 133 minutes, over a 3 h 12 min span from 10:37 to 13:49 UTC.
+- **Active time** counts gaps of up to 5 minutes between messages as work, so it is an estimate.
+
+| Token type | Coordinating session | Project session | Total |
+|---|---|---|---|
+| Output | 48,432 | 332,354 | 380,786 |
+| Uncached input | 176 | 564 | 740 |
+| Cache writes | 120,432 | 657,340 | 777,772 |
+| Cache reads | 11,645,896 | 118,267,053 | 129,912,949 |
+| **Sum of all four** | | | **131,072,247** |
+
+Cache reads are repeated re-reads of earlier context on each turn, so they account for most of the sum. Output and cache writes are the figures closest to new work.
+
+- **OpenRouter:** $0.12 total. Hero image $0.04 (`bytedance-seed/seedream-4.5`, commit `1b4010c`; the cost was confirmed from the generate-image call output). Brochure $0.08 (two calls at $0.04).
