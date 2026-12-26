@@ -5,6 +5,10 @@ import Base from '../layouts/Base.astro';
   <span class="tag">Regional food-supply exchange · native 4D desktop demo</span>
   <h1>Know where every kilogram came from, before you promise it.</h1>
   <img src={import.meta.env.BASE_URL + 'images/hero.jpg'} alt="Illustration of farm lots connected by lines to market crates" style="width:100%;height:auto;border-radius:12px;margin:1rem 0" />
+  <figure style="margin:1.5rem 0">
+    <img src={import.meta.env.BASE_URL + 'screenshots/overview.png'} alt="Provenance Overview screen: open orders, allocated and free stock, and the sales order list" style="width:100%;height:auto;border-radius:12px;border:1px solid #d6dde0" />
+    <figcaption style="font-size:0.9rem;color:#5a6b70">The Overview screen of the native 4D app, captured from a fresh seeded data file (synthetic data).</figcaption>
+  </figure>
   <p class="lead">Provenance connects a cooperative's suppliers, lots and buyers. It searches real stock, compares suppliers, shows seasonal availability, allocates lots to orders inside a transaction, and issues traceable documents.</p>
   <div class="grid">
     <div class="card"><span class="tag">Stock is computed</span><p>Free stock is released lot quantity minus active allocations. It cannot drift from the records.</p></div>
