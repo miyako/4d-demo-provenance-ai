@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><title>Provenance brochure</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: "Helvetica Neue", Arial, sans-serif; color:#17252E; font-size: 12.5px; line-height:1.5; }
+.page { width:210mm; height:297mm; padding:16mm 16mm 14mm; position:relative; page-break-after:always; overflow:hidden; background:#FBFAF6; }
+.page:last-child { page-break-after:auto; }
+.tag { font-size:9.5px; letter-spacing:1.4px; text-transform:uppercase; color:#0F7C7E; font-weight:700; }
+h1 { font-size:34px; line-height:1.1; margin:8px 0 10px; font-weight:700; }
+h2 { font-size:19px; margin:4px 0 8px; }
+p.lead { font-size:15px; color:#44586a; margin:0 0 14px; }
+.img { width:100%; border-radius:6px; display:block; object-fit:cover; }
+.row { display:flex; gap:12mm; }
+.col { flex:1; }
+.card { background:#fff; border:1px solid #D5DDE2; border-radius:8px; padding:10px 12px; margin-bottom:10px; }
+.stat { font-size:26px; font-weight:700; color:#0F7C7E; }
+.small { font-size:10.5px; color:#5F717D; }
+ol, ul { padding-left:18px; margin:6px 0; }
+li { margin-bottom:4px; }
+footer { position:absolute; bottom:9mm; left:16mm; right:16mm; font-size:9px; color:#5F717D; border-top:1px solid #D5DDE2; padding-top:4px; }
+.band { background:#0E2A3B; color:#F2F5F7; border-radius:8px; padding:12px 14px; }
+</style></head><body>
+
+<section class="page">
+  <div class="tag">Regional food-supply exchange · native 4D desktop demo</div>
+  <h1>Know where every kilogram came from, before you promise it.</h1>
+  <p class="lead">Provenance helps a food cooperative search real stock, compare suppliers, see what is in season, allocate lots to orders without ever over-promising, and issue documents that trace each lot back to its supplier.</p>
+  <img class="img" src="../public/brochure/art-exchange.jpg" alt="Illustration of crates linked to lot tags" />
+  <div class="row" style="margin-top:12px">
+    <div class="col card"><div class="stat">6</div><div class="small">suppliers in the demonstration</div></div>
+    <div class="col card"><div class="stat">24</div><div class="small">lots, with grade and harvest date</div></div>
+    <div class="col card"><div class="stat">12</div><div class="small">orders in six lifecycle states</div></div>
+  </div>
+  <footer>Provenance · synthetic demonstration data · 1 / 4</footer>
+</section>
+
+<section class="page">
+  <div class="tag">What it does</div>
+  <h2>The questions a cooperative asks every day</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card"><b>What can I promise?</b><br/>Free stock is the released quantity of each lot minus active allocations. It is computed, never typed, so it cannot drift.</div>
+      <div class="card"><b>Who should supply this?</b><br/>Suppliers are ranked by a transparent score: 40 points for price, 35 for on-time delivery, 25 for low rejection. Distance to the buyer is shown beside it.</div>
+      <div class="card"><b>What is in season?</b><br/>Harvest windows that wrap over the new year (navel oranges run from November to May), with the lots harvested each month.</div>
+    </div>
+    <div class="col">
+      <div class="card"><b>Can I over-allocate?</b><br/>No. Allocation runs in one transaction. A shortfall is refused and the plan names what is missing; nothing changes.</div>
+      <div class="card"><b>What about substitutes?</b><br/>A line can name a substitute product. Those allocations are flagged, so the trace shows what was supplied in place of the request.</div>
+      <div class="card"><b>Can I prove it later?</b><br/>Documents are versioned and stored as hashed snapshots. Re-printing a document renders the stored snapshot, not today's records.</div>
+    </div>
+  </div>
+  <h2 style="margin-top:14px">Three document types, exported to PDF</h2>
+  <ul>
+    <li>Order confirmation, with the indicative display currency and the rate used.</li>
+    <li>Allocation note (pick list) listing the lot, supplier and kilograms for each line.</li>
+    <li>Lot traceability certificate: supplier, harvest date, grade, delivery record and product identity.</li>
+  </ul>
+  <footer>Provenance · synthetic demonstration data · 2 / 4</footer>
+</section>
+
+<section class="page">
+  <div class="tag">How it works</div>
+  <h2>One order, from draft to traceable dispatch</h2>
+  <p>Every move is guarded and audited. Confirmation never waits for an external service, and any refused move explains itself.</p>
+  <div class="band" style="margin:8px 0 14px">draft → confirmed → allocated → dispatched → closed &nbsp;·&nbsp; cancel reverses allocations, and history is kept</div>
+  <img class="img" src="../public/brochure/art-traceability.jpg" alt="Illustration linking a hazelnut, a tomato and an apple to document pages" style="height:70mm; object-fit:cover" />
+  <div class="row" style="margin-top:12px">
+    <div class="col card"><b>Open Food Facts</b><br/>Barcode lookup enriches products with brand and Nutri-Score, with the source and retrieval time stored.</div>
+    <div class="col card"><b>Open-Meteo</b><br/>Seven-day forecast for each supplier region, cached for three hours and labelled when cached.</div>
+    <div class="col card"><b>Frankfurter</b><br/>ECB reference rates, taken as a snapshot when an order is confirmed.</div>
+  </div>
+  <footer>Provenance · synthetic demonstration data · 3 / 4</footer>
+</section>
+
+<section class="page">
+  <div class="tag">Evidence and limits</div>
+  <h2>What has been checked, and what has not</h2>
+  <div class="card"><b>Checked</b>
+    <ul>
+      <li>Whole 4D project compiles with tool4d 21.3 LTS, 0 errors.</li>
+      <li>51 of 51 acceptance checks pass on a fresh data file, including the walkthrough steps, which run headlessly.</li>
+      <li>Reopen check: 5 of 5 pass after closing and reopening the data file.</li>
+      <li>The desktop window renders on first launch (Overview page, screenshot in the repository).</li>
+    </ul>
+  </div>
+  <div class="card"><b>Not checked</b>
+    <ul>
+      <li>Other pages of the desktop window, and button clicks in the running app (macOS accessibility permission not granted).</li>
+      <li>Load, concurrency and multi-user use. The demonstration is single-user.</li>
+      <li>The cooperative's real suppliers, buyers and prices: all demonstration data is synthetic.</li>
+    </ul>
+  </div>
+  <p class="small">Source code, tests, the user guide and the full limitations list are in the repository. The showcase site is at the project's GitHub Pages address.</p>
+  <footer>Provenance · synthetic demonstration data · 4 / 4</footer>
+</section>
+</body></html>
