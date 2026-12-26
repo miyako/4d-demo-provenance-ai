@@ -7,7 +7,7 @@ property ddCProduct; ddBuyer; suppliers; supplier; supplierInfo; forecastText
 property calendar; calendarRow; seasonNote
 property orderInfo; planText; actionMessage
 property documents; document; docInfo; pdfMessage
-property ddTheme; ddLanding; ddCurrency; settingsMessage; aboutText : Variant
+property ddTheme; ddLanding; ddCurrency; settingsMessage; aboutText; exportFolder : Variant
 
 Class constructor()
 	This.page:=1
@@ -32,6 +32,7 @@ Class constructor()
 	This.feedMessage:=""
 	This.seasonNote:=""
 	This.aboutText:=""
+	This.exportFolder:=Folder(fk desktop folder).folder("Provenance PDFs")
 	This.orders:=[]
 	This.products:=[]
 	This.lots:=[]
@@ -133,6 +134,8 @@ Function clicked($name : Text)
 			This.go(Num(Substring($name; 5)))
 		: ($name="btn_tour")
 			This.tour(0)
+		: ($name="btn_tourdo")
+			This.tourDoIt()
 		: ($name="btn_tournext")
 			This.tour(This.tourStep+1)
 		: ($name="btn_tourback")
@@ -523,7 +526,7 @@ Function exportSelectedDocument()
 		return
 	End if
 	var $d : 4D.Entity:=ds.IssuedDocument.get(This.document.id)
-	var $file : 4D.File:=Folder(fk desktop folder).folder("Provenance PDFs").file($d.docNo+".pdf")
+	var $file : 4D.File:=This.exportFolder.file($d.docNo+".pdf")
 	var $r : Object:=cs.DocumentService.me.pdf($d; $file)
 	This.pdfMessage:=($r.success ? "PDF written to:\r"+$r.path+"\r"+String($r.pages)+" page(s)." : "PDF not written: "+String($r.message))
 
@@ -594,3 +597,67 @@ Function tour($step : Integer)
 	This.tourTitle:=$s.title
 	This.tourText:=$s.text
 	This.go($s.page)
+
+// --------------------------------------------------------------- "Do it for me"
+// Performs the current walkthrough step through the same functions the buttons call.
+// Every step reports the real outcome; a refusal (step 6) is the expected result, not a failure.
+Function tourDoIt()
+	If (This.tourStep<0)
+		This.tourText:="Press 'Guided walkthrough' first."
+		return
+	End if
+	var $result : Text:=This.runTourStep(This.tourStep)
+	This.status:=$result
+	This.tourText:=cs.Tour.me.steps()[This.tourStep].text+"\r\rDone: "+$result
+
+Function runTourStep($step : Integer) : Text
+	Case of
+		: ($step=1)
+			This.searchText:="passata"
+			This.reloadProducts()
+			This.product:=(This.products.length>0) ? This.products[0] : Null
+			This.reloadLots()
+			return "Found "+String(This.products.length)+" product(s) for 'passata'; "+String(This.lots.length)+" lot(s) listed."
+		: ($step=2)
+			This.product:=(This.products.length>0) ? This.products[0] : Null
+			This.enrichSelectedProduct()
+			return "Open Food Facts lookup run for "+This.product.name+": "+Substring(This.productInfo; 1; 160)
+		: ($step=3)
+			This.ddCProduct:=This.drop(This._productNames(); "Processing tomatoes for passata")
+			This.ddBuyer:=This.drop(This._buyerNames(); "Rheinland Gastro")
+			This.reloadCompare()
+			If (This.suppliers.length=0)
+				return "No released lots to compare."
+			End if
+			return "Compared "+String(This.suppliers.length)+" supplier(s); top score: "+This.suppliers[0].name+" ("+String(This.suppliers[0].score)+")."
+		: ($step=4)
+			This.reloadSeasons()
+			return "Seasonal calendar built for "+String(This.calendar.length)+" product(s)."
+		: ($step=5)
+			This.selectOrderNumber("ORD-2026-0004")
+			This.orderAction("allocate")
+			return This.actionMessage
+		: ($step=6)
+			This.selectOrderNumber("ORD-2026-0002")
+			This.issueForSelectedOrder("traceability-certificate")
+			This.document:=This.documents[0]
+			This.exportSelectedDocument()
+			return This.pdfMessage
+		: ($step=7)
+			This.ddTheme:=This.drop(["light"; "dark"]; "dark")
+			This.saveSettings()
+			return This.settingsMessage
+		Else
+			return "This step has no automated action."
+	End case
+
+Function selectOrderNumber($orderNo : Text)
+	This.reloadOrders()
+	var $row : Object
+	For each ($row; This.orders)
+		If ($row.orderNo=$orderNo)
+			This.order:=$row
+		End if
+	End for each
+	This.reloadOrderDetail()
+

@@ -173,7 +173,7 @@
 		{
 			"name": "pdf: file is non-empty",
 			"passed": true,
-			"detail": "25111"
+			"detail": "25120"
 		},
 		{
 			"name": "pdf: order confirmation exported",
@@ -219,10 +219,45 @@
 			"name": "preferences: defaults apply when nothing is stored",
 			"passed": true,
 			"detail": ""
+		},
+		{
+			"name": "walkthrough 1: exchange search finds passata lots",
+			"passed": true,
+			"detail": "Found 1 product(s) for 'passata'; 4 lot(s) listed."
+		},
+		{
+			"name": "walkthrough 2: barcode enrichment answers (real HTTP)",
+			"passed": true,
+			"detail": "Open Food Facts lookup run for Processing tomatoes for passata: Processing tomatoes for passata\rCategory: Preserves\rBrand: Mutti\rBarcode: 8005110630408\rList price: €0.62/kg\rHarvest window: month 7 to 10\rOpen demand (confirme"
+		},
+		{
+			"name": "walkthrough 3: supplier comparison ranks suppliers",
+			"passed": true,
+			"detail": "Compared 1 supplier(s); top score: Perigord Hazelnut Estate (demo) (99.9)."
+		},
+		{
+			"name": "walkthrough 4: seasonal calendar covers six products",
+			"passed": true,
+			"detail": "Seasonal calendar built for 6 product(s)."
+		},
+		{
+			"name": "walkthrough 5: shortfall order is refused, not allocated",
+			"passed": true,
+			"detail": "Not done. Insufficient stock for ORD-2026-0004: Milling wheat short by 8500 kg. Nothing was allocated."
+		},
+		{
+			"name": "walkthrough 6: traceability certificate issued and exported to PDF",
+			"passed": true,
+			"detail": "PDF written to:\rMacintosh HD:Users:miyako:Documents:GitHub:4d-demo-provenance-ai:Evidence:pdf:DOC-2026-0014.pdf\r1 page(s)."
+		},
+		{
+			"name": "walkthrough 7: dark appearance saved to preferences",
+			"passed": true,
+			"detail": "Preferences saved to Macintosh HD:Users:miyako:Documents:GitHub:4d-demo-provenance-ai:Data:test:Logs:test-preferences.json"
 		}
 	],
 	"failed": 0,
-	"total": 44,
-	"passed": 44,
+	"total": 51,
+	"passed": 51,
 	"version": "2103"
 }

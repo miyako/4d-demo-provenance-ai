@@ -135,6 +135,25 @@ TEST_Check($r; "preferences: a saved theme is read back"; $prefs.data().theme="d
 $prefs.set("theme"; "light")
 TEST_Check($r; "preferences: defaults apply when nothing is stored"; $prefs.data().displayCurrency="EUR"; "")
 
+// --- guided walkthrough: "Do it for me" runs each step through the same functions the buttons call
+var $walk : cs.Shell:=cs.Shell.new()
+$walk.exportFolder:=Folder("/PACKAGE/Evidence/pdf")
+var $w1 : Text:=$walk.runTourStep(1)
+TEST_Check($r; "walkthrough 1: exchange search finds passata lots"; $walk.products.length>0; $w1)
+var $w2 : Text:=$walk.runTourStep(2)
+TEST_Check($r; "walkthrough 2: barcode enrichment answers (real HTTP)"; Position("Open Food Facts"; $w2)>0; $w2)
+var $w3 : Text:=$walk.runTourStep(3)
+TEST_Check($r; "walkthrough 3: supplier comparison ranks suppliers"; $walk.suppliers.length>0; $w3)
+var $w4 : Text:=$walk.runTourStep(4)
+TEST_Check($r; "walkthrough 4: seasonal calendar covers six products"; $walk.calendar.length=6; $w4)
+var $w5 : Text:=$walk.runTourStep(5)
+TEST_Check($r; "walkthrough 5: shortfall order is refused, not allocated"; Position("Not done"; $w5)=1; $w5)
+var $w6 : Text:=$walk.runTourStep(6)
+TEST_Check($r; "walkthrough 6: traceability certificate issued and exported to PDF"; Position("PDF written"; $w6)>0; $w6)
+var $w7 : Text:=$walk.runTourStep(7)
+TEST_Check($r; "walkthrough 7: dark appearance saved to preferences"; cs.Prefs.me.data().theme="dark"; $w7)
+cs.Prefs.me.set("theme"; "light")
+
 // --- evidence for the reopen test
 var $mark : Object:={orders: ds.SalesOrder.all().length; allocations: ds.Allocation.all().length; closedOrder: "ORD-2026-0001"; document: $doc1.docNo}
 Folder("/PACKAGE/Evidence").create()
