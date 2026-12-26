@@ -61,7 +61,7 @@ class Page(dict):
                           for i, (key, title, width) in enumerate(cols)])
         cx = x
         for i, (_, title, width) in enumerate(cols):
-            self.text(f"mu_{name}_t{i}", cx + 6, y + 3, max(width - 10, 20), 16, title, 11, True)
+            self.text(f"mu_{name}_t{i}", cx + 4, y + 3, max(width - 8, 20), 16, title, 11, True)
             cx += width
 
 def save(name, pages, width, height, **extra):

@@ -567,6 +567,8 @@ Function saveSettings()
 // --------------------------------------------------------------- appearance
 Function applyTheme()
 	var $t : Object:=cs.Theme.me.tokens(String(This.theme))
+	// Native widgets (scroll bars, controls) follow the application colour scheme, so the theme is set there too.
+	SET APPLICATION COLOR SCHEME(String(This.theme))
 	ARRAY TEXT($names; 0)
 	FORM GET OBJECTS($names)
 	var $i : Integer

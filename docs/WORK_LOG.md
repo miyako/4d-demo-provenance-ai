@@ -135,3 +135,13 @@ Earlier entries mixed UTC with JST commit times and some were rounded. This time
 - Active work time is an estimate. Not measured.
 - This pass (dark-mode headers): start 13:15 UTC (first command of this pass), end 13:26 UTC. Token counter reading at the start of this pass: 14,393,139. Reading at the end: about 14,350,000 (approximate, read from the last counter display). Not a delta from memory.
 - OpenRouter cost: hero image $0.04 (`bytedance-seed/seedream-4.5`, commit `1b4010c`, as reported by the peer session; not in the commit message). Brochure $0.08 (two calls at $0.04). This pass: $0.
+
+## Pass: list-box scroll bars, title alignment, light-mode check (UTC)
+
+- Start: about 13:27 UTC (first command of this pass). Token counter at start: about 14,350,000 (approximate, carried from the previous entry's end reading).
+- End: about 13:45 UTC (approximate). Token counter at end: about 14,304,000 (approximate).
+- Fixes: `SET APPLICATION COLOR SCHEME` set from `applyTheme` so native scroll bars follow the theme (verified: dark strip now dark on Suppliers); column-title text objects moved 2 px left to align with column edges (judged visually, not measured).
+- Viewed: all seven pages in light mode (runtime-p1..p7-light.png) and the dark pages (Exchange, Suppliers, Seasons, Orders, Documents). No breakage found in light mode.
+- Tests: headless acceptance 51/51 and reopen 5/5 after the final code change.
+- Not verified: mouse clicks, hit-testing, keyboard focus (macOS accessibility not granted); Windows; Japanese.
+- OpenRouter: no calls in this pass, $0.
