@@ -59,3 +59,17 @@ Earlier OpenRouter use (not recorded in this session's log): `site/public/images
   - Brochure: 2 calls to `bytedance-seed/seedream-4.5`, $0.04 each, $0.08 total (see table above).
   - Hero image: `site/public/images/hero.jpg`, added in commit `1b4010c`, `bytedance-seed/seedream-4.5`, $0.04 reported by the peer session. The commit message contains no cost, so this figure is not verified from the repository.
 
+## GUI pass (started 2026-12-26 12:23:57 UTC, ended 12:29 UTC)
+
+| Time (UTC) | Event |
+|---|---|
+| 12:24 | Checked macOS accessibility: `System Events` `UI elements enabled` = false. Clicks are not possible. |
+| 12:25–12:28 | Tried to show each page without clicks through the landing-page preference. The preference path was wrong at first (`~/Library/Preferences`); the correct one is `~/Library/Application Support/4D/Provenance/`. Debug logging was added and removed. The captured window still stayed on Overview, and a later capture was blank. Not resolved. |
+| 12:29 | Cleaned up: stopped the app instance, removed the test preference folder and the blank captures. The source tree matches HEAD, so no rebuild or test rerun was needed. |
+
+- Pages checked in the running app: none beyond the earlier Overview capture (`Evidence/gui/05-shell-overview.png`, from the previous pass).
+- Not checked: all other pages, clicks, the walkthrough and "Do it for me" in the running app, PDF export from the UI, light and dark appearance in the running app.
+- OpenRouter: no calls in this pass. Cost $0.
+- Tokens: the harness counter read about 14,596,400 during this pass and about 14,578,500 at the end, a delta of about 17,900. Readings are approximate; the counter is not split by input, output or model.
+- Active work time: about 5 minutes of tool activity; the rest was waiting for the app to launch.
+

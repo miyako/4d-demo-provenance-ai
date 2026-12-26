@@ -66,7 +66,7 @@ Models and calls: no LLM or OpenRouter calls were made in this build.
 
 ## Work tracking
 - Full log: [docs/WORK_LOG.md](docs/WORK_LOG.md)
-- Start: 2026-12-26 10:40:09 UTC. Finalized 12:11 UTC.
+- Start: 2026-12-26 10:40:09 UTC. Finalized 12:11 UTC. Later GUI pass 12:23:57–12:29 UTC (no page switching or clicks possible, see docs/WORK_LOG.md).
 - **Wall-clock time:** 1 h 31 min.
 - **Active work time:** not measured directly; estimated at 35–40 minutes of tool activity.
 - **Tokens:** harness budget counter deltas only, not split by input, output or model. First session about 318,600. Second session approximate (last reading about 14,608,800 at 11:27 UTC).
