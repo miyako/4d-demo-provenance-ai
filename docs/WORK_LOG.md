@@ -110,3 +110,28 @@ Earlier OpenRouter use (not recorded in this session's log): `site/public/images
 - Driver changed to launch with `open -g`, record the started PID, select windows by PID, and stop only that PID. The previous driver selected by owner name and used `pkill -f`.
 - Latest run: 28 of 28 runtime captures written (`Evidence/gui/runtime-*.png`), none missing.
 - OpenRouter: no calls, $0. Token counter delta for this entry: approximate, not measured separately.
+
+## Consolidated timeline (UTC) — supersedes the times in earlier entries
+
+Earlier entries mixed UTC with JST commit times and some were rounded. This timeline is the single reference. Times marked (commit) come from git author timestamps (JST, converted to UTC). Times marked (estimate) are my own estimates from tool activity.
+
+| UTC | Source | Event |
+|---|---|---|
+| 10:40:09 | `date -u` | Session 1 start |
+| 10:36 | commit `2200a2d` (commit, 19:36 JST) | Initial commit (before session start) |
+| 11:01 | commit `69b50cb` (commit) | Add Provenance 4D desktop app and Astro showcase |
+| 11:11 | commit `1b4010c` (commit) | Publish Astro showcase to GitHub Pages (hero image, seedream-4.5) |
+| 11:11–11:27 | commits `d8d13b5`, `33a2dba`, `8c0f6c3`, `9bc63cd` (commit) | Startup fix, walkthrough, brochure, log update |
+| 12:11 | commit `caee2d8` (commit, 21:11 JST) | Finalize work time and token log |
+| 12:23:57 | session message | GUI pass start |
+| 12:29 | commit `3e0a2cc` (commit, 21:29 JST) | GUI attempt recorded |
+| 12:43 | commit `476d876` (commit, 21:43 JST) | Scripted GUI test mode |
+| 13:05 | commits `0121c2b`, `03d0dab` (commit, 22:05 JST) | Skill review fixes and GUI evidence |
+| 13:11 | commit `2f70159` (commit, 22:10 JST) | PID-based driver |
+| 13:25 | commit `7eebed5` (commit, 22:25 JST) | Dark-mode list-box headers (this pass) |
+| 13:26 | pushed to origin/main | Push of `7eebed5` |
+
+- Total wall-clock, session 1 (10:40:09 to 11:01 UTC, the 4D build and first push): about 21 minutes; session 1 overall to 12:11 UTC is about 1 h 31 min (estimate for the gap 11:27–12:11 UTC, which is spent in another session).
+- Active work time is an estimate. Not measured.
+- This pass (dark-mode headers): start 13:15 UTC (first command of this pass), end 13:26 UTC. Token counter reading at the start of this pass: 14,393,139. Reading at the end: about 14,350,000 (approximate, read from the last counter display). Not a delta from memory.
+- OpenRouter cost: hero image $0.04 (`bytedance-seed/seedream-4.5`, commit `1b4010c`, as reported by the peer session; not in the commit message). Brochure $0.08 (two calls at $0.04). This pass: $0.
