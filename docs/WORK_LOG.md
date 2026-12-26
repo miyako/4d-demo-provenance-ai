@@ -48,3 +48,14 @@ Earlier OpenRouter use (not recorded in this session's log): `site/public/images
 - Harness budget counter, first session: 15,000,000 at start, 14,681,410 at the last check (about 318,600 consumed).
 - Harness budget counter, this session: 15,000,000 at start, about 14,608,800 at the last check (about 391,200 consumed). The counter does not split input from output or by model.
 
+## Final totals (finalized 2026-12-26 12:11 UTC)
+
+- **Wall-clock time:** start 10:40:09 UTC to 12:11 UTC = 1 h 31 min.
+- **Active work time:** not measured directly. Estimated from the work periods in this log: about 10:40–11:00 UTC and about 11:14–11:27 UTC, roughly 35–40 minutes of tool activity. Gaps with no work by this session are not counted. Treat this as an estimate.
+- **Tokens:** harness budget counter deltas only. They are not split by input, output or model.
+  - First session: 15,000,000 at start, 14,681,410 at 10:57 UTC: delta about 318,600.
+  - Second session: last recorded value about 14,608,800 at 11:27 UTC. The starting value of this continuation and the counter at 12:11 UTC were not re-read, so the second-session delta is approximate.
+- **OpenRouter costs:**
+  - Brochure: 2 calls to `bytedance-seed/seedream-4.5`, $0.04 each, $0.08 total (see table above).
+  - Hero image: `site/public/images/hero.jpg`, added in commit `1b4010c`, `bytedance-seed/seedream-4.5`, $0.04 reported by the peer session. The commit message contains no cost, so this figure is not verified from the repository.
+
