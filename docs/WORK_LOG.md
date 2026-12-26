@@ -103,3 +103,10 @@ Earlier OpenRouter use (not recorded in this session's log): `site/public/images
 - OpenRouter: no calls in this entry, $0.
 - Active time: about 25 minutes inside a 41-minute span (12:23:57–13:05 UTC).
 
+
+## Polish skills and PID-based GUI run (13:05–13:11 UTC)
+
+- Read polish-ui-pass, 4dcss, 4dcli (shared-desktop), 4dform and 4dstartup; technote-localise-screenshots does not apply (no `technote.json`). Results in `docs/SKILL_REVIEW.md`.
+- Driver changed to launch with `open -g`, record the started PID, select windows by PID, and stop only that PID. The previous driver selected by owner name and used `pkill -f`.
+- Latest run: 28 of 28 runtime captures written (`Evidence/gui/runtime-*.png`), none missing.
+- OpenRouter: no calls, $0. Token counter delta for this entry: approximate, not measured separately.
