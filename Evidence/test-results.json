@@ -1,0 +1,228 @@
+{
+	"results": [
+		{
+			"name": "seed: one transaction creates the demonstration data",
+			"passed": true,
+			"detail": "Demonstration data created: 6 suppliers, 6 products, 24 lots, 6 buyers, 12 orders."
+		},
+		{
+			"name": "seed: 6 suppliers, 6 products, 24 lots, 6 buyers, 12 orders",
+			"passed": true,
+			"detail": "12"
+		},
+		{
+			"name": "seed: running it again changes nothing",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "integrity: no lot is over-allocated",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "integrity: every lot has exactly one delivery record",
+			"passed": true,
+			"detail": "24"
+		},
+		{
+			"name": "integrity: every allocated order covers each line in full",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "calc: haversine Amsterdam to London is about 360 km",
+			"passed": true,
+			"detail": "358"
+		},
+		{
+			"name": "calc: harvest windows wrap over the new year",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "money: EUR formatting with thousands and cents",
+			"passed": true,
+			"detail": "€1,234.50"
+		},
+		{
+			"name": "money: buyer country selects display currency",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "lifecycle: seeded orders are in their planned states",
+			"passed": true,
+			"detail": "0"
+		},
+		{
+			"name": "lifecycle: a draft cannot be dispatched",
+			"passed": true,
+			"detail": "Order ORD-2026-0005 cannot move from draft to dispatched."
+		},
+		{
+			"name": "lifecycle: refusal leaves the draft unchanged",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "lifecycle: a cancelled order cannot be confirmed again",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "idempotence: first confirmation succeeds",
+			"passed": true,
+			"detail": "ORD-2026-0005: draft → confirmed (rate 1 EUR (Base currency))"
+		},
+		{
+			"name": "idempotence: a repeated confirmation is refused",
+			"passed": true,
+			"detail": "Order ORD-2026-0005 cannot move from confirmed to confirmed."
+		},
+		{
+			"name": "allocation: shortfall is refused",
+			"passed": true,
+			"detail": "Insufficient stock for ORD-2026-0004: Milling wheat short by 8500 kg. Nothing was allocated."
+		},
+		{
+			"name": "allocation: refusal allocates nothing and changes no order",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "allocation: plan reports the exact shortfall",
+			"passed": true,
+			"detail": "1"
+		},
+		{
+			"name": "allocation: re-allocating an allocated order is a no-op",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "order: a draft is created with its line",
+			"passed": true,
+			"detail": "Created draft ORD-2026-0013."
+		},
+		{
+			"name": "order: a zero-quantity line is refused and nothing is saved",
+			"passed": true,
+			"detail": "Line 1: the quantity must be greater than zero."
+		},
+		{
+			"name": "order: refused create leaves no partial order",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "order: confirmation succeeds even when no exchange rate is available",
+			"passed": true,
+			"detail": "ORD-2026-0013: draft → confirmed (rate 1 EUR (Base currency))"
+		},
+		{
+			"name": "allocation: 1,000 kg of vine tomatoes is allocated from released lots",
+			"passed": true,
+			"detail": "ORD-2026-0013 allocated: 1000 kg in 1 allocation(s)."
+		},
+		{
+			"name": "allocation: totals agree with the allocation records",
+			"passed": true,
+			"detail": "1000"
+		},
+		{
+			"name": "cancellation: succeeds from allocated",
+			"passed": true,
+			"detail": "ORD-2026-0013: allocated → cancelled (1 allocation(s) reversed; reason: test cancellation)"
+		},
+		{
+			"name": "cancellation: allocations are reversed, not deleted",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "documents: order confirmation is issued",
+			"passed": true,
+			"detail": "DOC-2026-0011 issued (Order confirmation, version 2)."
+		},
+		{
+			"name": "documents: a second issue is the next version, not an overwrite",
+			"passed": true,
+			"detail": "3"
+		},
+		{
+			"name": "documents: a draft cannot produce an allocation note",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "documents: stored hash is SHA-256 (64 hex characters)",
+			"passed": true,
+			"detail": "64"
+		},
+		{
+			"name": "documents: traceability certificate issues for a dispatched order",
+			"passed": true,
+			"detail": "DOC-2026-0013 issued (Lot traceability certificate, version 1)."
+		},
+		{
+			"name": "pdf: traceability certificate exported from its snapshot",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "pdf: file is non-empty",
+			"passed": true,
+			"detail": "25111"
+		},
+		{
+			"name": "pdf: order confirmation exported",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "external: Frankfurter returns a EUR→USD rate (live or cached)",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "external: Open Food Facts answers for a barcode",
+			"passed": true,
+			"detail": "found "
+		},
+		{
+			"name": "external: Open-Meteo returns seven forecast days",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "parser: recorded Frankfurter response yields a USD rate",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "parser: recorded Open Food Facts response has a product name",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "parser: recorded Open-Meteo response has seven daily values",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "preferences: a saved theme is read back",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "preferences: defaults apply when nothing is stored",
+			"passed": true,
+			"detail": ""
+		}
+	],
+	"failed": 0,
+	"total": 44,
+	"passed": 44,
+	"version": "2103"
+}

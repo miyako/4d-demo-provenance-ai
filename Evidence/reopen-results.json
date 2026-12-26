@@ -1,0 +1,32 @@
+{
+	"results": [
+		{
+			"name": "reopen: order counts unchanged",
+			"passed": true,
+			"detail": "13"
+		},
+		{
+			"name": "reopen: allocation counts unchanged",
+			"passed": true,
+			"detail": "12"
+		},
+		{
+			"name": "reopen: closed order still closed",
+			"passed": true,
+			"detail": "ORD-2026-0001"
+		},
+		{
+			"name": "reopen: issued document still hashes to its snapshot",
+			"passed": true,
+			"detail": "DOC-2026-0011"
+		},
+		{
+			"name": "reopen: seeding again changes nothing",
+			"passed": true,
+			"detail": ""
+		}
+	],
+	"failed": 0,
+	"total": 5,
+	"passed": 5
+}

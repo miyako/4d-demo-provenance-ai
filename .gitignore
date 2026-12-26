@@ -1,0 +1,10 @@
+[dD][aA][tT][aA]/
+Logs/
+DerivedData/
+Libraries/
+userPreferences.*/
+.DS_Store
+Evidence/*.log
+site/node_modules/
+site/dist/
+site/.astro/

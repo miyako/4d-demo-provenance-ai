@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Features">
+  <h1>Features</h1>
+  <p class="lead">Each feature is backed by persisted records and a test in <code>Project/Sources/Methods/TEST_Scenarios.4dm</code>.</p>
+  <table>
+    <tr><th>Area</th><th>What the desktop app does</th></tr>
+    <tr><td>Exchange search</td><td>Products by name, brand or category with live free stock; lots with grade, harvest date, price and supplier; global search across suppliers, products, lots, buyers and orders.</td></tr>
+    <tr><td>Supplier comparison</td><td>Score = 40 price + 35 on-time rate + 25 low rejection, plus distance to the buyer (haversine).</td></tr>
+    <tr><td>Seasonal explorer</td><td>Harvest windows that wrap over the new year, with lots harvested per month; seven-day Open-Meteo forecast per supplier region.</td></tr>
+    <tr><td>Order allocation</td><td>FIFO by harvest across grades A and B, with declared substitutes flagged; shortfalls refused with nothing changed; reversals keep history.</td></tr>
+    <tr><td>Documents</td><td>Order confirmation, allocation note, lot traceability certificate; versioned, hashed snapshots; native PDF export.</td></tr>
+    <tr><td>External feeds</td><td>Open Food Facts (barcode enrichment), Open-Meteo (forecast), Frankfurter (ECB rates). Cached, timestamped, and never required for a business commitment.</td></tr>
+    <tr><td>Preferences</td><td>Light or dark appearance, start page and display currency, stored outside the business data.</td></tr>
+  </table>
+</Base>

@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+const steps = [
+  ['Overview', 'Read the open orders, allocated kilograms, free stock and exceptions.'],
+  ['Exchange', 'Search Processing tomatoes; lot LOT-005 is on quality hold and cannot be promised.'],
+  ['Exchange', 'Enrich the product from Open Food Facts; the source and retrieval time are stored.'],
+  ['Suppliers', 'Compare suppliers for a product and a buyer; the score explains itself.'],
+  ['Seasons', 'Read harvest windows; navel oranges wrap from November to May.'],
+  ['Orders', 'ORD-2026-0004 needs 9,000 kg of milling wheat: allocation is refused and the shortfall named.'],
+  ['Documents', 'Issue a traceability certificate for dispatched ORD-2026-0002 and export it to PDF.'],
+  ['Settings', 'Choose dark appearance; preferences never change business records.'],
+];
+---
+<Base title="Walkthrough">
+  <h1>Guided walkthrough</h1>
+  <p class="lead">The same eight steps are built into the desktop app (Guided walkthrough button). They use the synthetic demonstration data created on first launch.</p>
+  <ol>{steps.map(([page, text]) => <li class="card"><span class="tag">{page}</span><br />{text}</li>)}</ol>
+</Base>

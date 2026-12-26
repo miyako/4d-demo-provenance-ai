@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Method & limits">
+  <h1>Method and limits</h1>
+  <h2>How this was built</h2>
+  <p>The desktop project (4D 21.3 LTS) is the primary application; this site is its public showcase. Acceptance tests run headless with tool4d and pass 44 of 44 checks plus a 5-check reopen run on a fresh data file.</p>
+  <h2>Not in this site</h2>
+  <ul>
+    <li>No screenshots of the desktop window are included: the GUI was launched but not captured.</li>
+    <li>No AI-generated illustrations: the OpenRouter connector was not authorised in this session.</li>
+    <li>No public deployment: the site is built and previewed locally only.</li>
+  </ul>
+  <h2>Limits of the demonstration</h2>
+  <ul>
+    <li>Synthetic suppliers, buyers and lots; real Open Food Facts, Open-Meteo and Frankfurter responses are fetched at runtime.</li>
+    <li>Single-user data file; concurrent-edit conflict detection is limited to save status checks.</li>
+  </ul>
+</Base>

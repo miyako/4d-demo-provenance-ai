@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Overview">
+  <span class="tag">Regional food-supply exchange · native 4D desktop demo</span>
+  <h1>Know where every kilogram came from, before you promise it.</h1>
+  <p class="lead">Provenance connects a cooperative's suppliers, lots and buyers. It searches real stock, compares suppliers, shows seasonal availability, allocates lots to orders inside a transaction, and issues traceable documents.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">Stock is computed</span><p>Free stock is released lot quantity minus active allocations. It cannot drift from the records.</p></div>
+    <div class="card"><span class="tag">All or nothing</span><p>Allocation, confirmation and document issue each run in one transaction. A shortfall changes nothing.</p></div>
+    <div class="card"><span class="tag">Provenance kept</span><p>Documents store a SHA-256 snapshot. Lot, supplier and delivery facts survive later edits.</p></div>
+  </div>
+  <h2>Lifecycle</h2>
+  <svg viewBox="0 0 900 150" role="img" aria-label="Order lifecycle" style="width:100%;height:auto">
+    <g font-family="system-ui" font-size="14" fill="currentColor">
+      <rect x="10" y="50" width="130" height="50" rx="10" fill="none" stroke="#0F7C7E" stroke-width="2"/><text x="75" y="81" text-anchor="middle">draft</text>
+      <rect x="180" y="50" width="130" height="50" rx="10" fill="none" stroke="#0F7C7E" stroke-width="2"/><text x="245" y="81" text-anchor="middle">confirmed</text>
+      <rect x="350" y="50" width="130" height="50" rx="10" fill="none" stroke="#0F7C7E" stroke-width="2"/><text x="415" y="81" text-anchor="middle">allocated</text>
+      <rect x="520" y="50" width="130" height="50" rx="10" fill="none" stroke="#0F7C7E" stroke-width="2"/><text x="585" y="81" text-anchor="middle">dispatched</text>
+      <rect x="690" y="50" width="130" height="50" rx="10" fill="none" stroke="#0F7C7E" stroke-width="2"/><text x="755" y="81" text-anchor="middle">closed</text>
+      <rect x="350" y="6" width="130" height="28" rx="8" fill="none" stroke="#C8453D" stroke-width="1.5"/><text x="415" y="25" text-anchor="middle" font-size="12">cancelled (reverses allocations)</text>
+      <path d="M140 75 H178 M310 75 H348 M480 75 H518 M650 75 H688" stroke="#0F7C7E" stroke-width="2" marker-end="url(#a)"/>
+      <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0F7C7E"/></marker></defs>
+    </g>
+  </svg>
+  <p><a href="/walkthrough">Follow the guided walkthrough →</a></p>
+</Base>
