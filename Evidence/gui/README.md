@@ -31,3 +31,10 @@ Open discrepancy (not resolved): `action-orders-allocate-refused-light.png` show
 
 Not verified: any real mouse or keyboard interaction; hit-testing of buttons; focus order; the dark rendering of every control (only the captures are visual evidence, reviewed for the pages listed above); the walkthrough's visual step highlights (none exist in the app).
 
+
+## Attempt index (after the skill review)
+
+- `runtime-*` names are used for captures from the running app.
+- Most recent complete set: `attempt-3-runtime-*` (28 files: all seven pages light and dark, six actions, eight walkthrough steps). It was taken before the list-box dark-theme fix. It contains the corrected Orders refusal message.
+- `attempt-4-runtime-p1-overview-dark.png`: the dark theme with the list-box fix. List bodies are dark; column header text is nearly invisible (open).
+- Attempts 4 and 5 for the remaining pages did not capture the Shell window (see `docs/SKILL_REVIEW.md`, Open). No complete set exists for the current code.
